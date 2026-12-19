@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Admin Portal | JWC Chambers</title>
+<title>Admin Portal | CJ Chambers</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=2">
-<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
-<link rel="shortcut icon" href="/favicon.ico?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#0f1116">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=4">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=4">
+<link rel="shortcut icon" href="/favicon.ico?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=boska@400,401,500,700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Marcellus';font-weight:400;font-display:swap;src:url(assets/marcellus-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Text';font-weight:400;font-display:swap;src:url(assets/libre-caslon-text-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Instrument Sans';font-weight:400;font-display:swap;src:url(assets/instrument-sans-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Instrument Sans';font-weight:500;font-display:swap;src:url(assets/instrument-sans-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Instrument Sans';font-weight:600;font-display:swap;src:url(assets/instrument-sans-latin-600-normal.woff2) format('woff2')}
@@ -19,108 +23,207 @@
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 :root{
-  --deep:#1c1918;
-  --charcoal:#2b2726;
-  --copper:#f0b592;
-  --copper-dim:#d49773;
-  --bg:#f6f3f1;
+  --obsidian:#0f1116;
+  --obsidian-soft:#191d26;
+  --oxblood:#6b1d2b;
+  --oxblood-deep:#511520;
+  --oxblood-soft:#f3e8ea;
+  --rose-on-dark:#e5b8c0;
+  --bg:#f7f6f3;
   --surface:#ffffff;
-  --ink:#1f1b1a;
-  --dim:#655b58;
-  --line:#e3dcd8;
-  --soft:#efeae7;
-  --new-bg:#fdf0e8;
-  --new-ink:#9a4a1c;
-  --rev-bg:#eef2f7;
-  --rev-ink:#24486e;
-  --sch-bg:#eaf5ee;
-  --sch-ink:#1c613b;
-  --cls-bg:#efecea;
-  --cls-ink:#5c5350;
-  --danger:#9e2a2b;
-  --ease-out:cubic-bezier(0.23,1,0.32,1);
-  --ease-sheet:cubic-bezier(0.32,0.72,0,1);
+  --soft:#eceae4;
+  --ink:#111114;
+  --dim:#4a4b52;
+  --line:#dedbd4;
+  /* Semantic status badges */
+  --new-bg:#f3e8ea;
+  --new-ink:#6b1d2b;
+  --rev-bg:#e8edf5;
+  --rev-ink:#1e3a5f;
+  --sch-bg:#e6f2eb;
+  --sch-ink:#165231;
+  --cls-bg:#eceae4;
+  --cls-ink:#4a4b52;
+  --danger:#8f1f22;
+  --serif:'Boska','Libre Caslon Text',Georgia,serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,sans-serif;
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
 }
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Instrument Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,.serif{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.15}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.55 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1;letter-spacing:-0.015em}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--charcoal);outline-offset:2px}
-.topbar :focus-visible,.auth-wrap :focus-visible{outline-color:var(--copper)}
+:focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
+.topbar :focus-visible,.auth-brand-panel :focus-visible{outline-color:#f7f6f3}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:40px;padding:8px 15px;border-radius:4px;border:1px solid transparent;
-  background:var(--charcoal);color:#fff;font-size:14px;font-weight:600;
+  min-height:40px;padding:8px 16px;border-radius:0;border:1px solid transparent;
+  background:var(--obsidian);color:#f7f6f3;font-size:14px;font-weight:600;
   text-decoration:none;cursor:pointer;white-space:nowrap;
-  transition:background 160ms ease,border-color 160ms ease,opacity 160ms ease,transform 140ms var(--ease-out);
+  transition:background-color 160ms ease,border-color 160ms ease,opacity 160ms ease,transform 140ms var(--ease-out);
 }
 .btn:active:not(:disabled){transform:scale(0.98)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.copper{background:var(--copper);color:var(--deep)}
+.btn.oxblood{background:var(--oxblood);color:#f7f6f3}
 .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
-.btn.ghost-dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#f7f2ef}
-.btn.danger{background:transparent;border-color:#e4c5c5;color:var(--danger)}
+.btn.danger{background:transparent;border-color:#e0b8b9;color:var(--danger)}
 .btn svg{flex:none}
 
 @media(hover:hover) and (pointer:fine){
-  .btn:hover:not(:disabled){background:#3c3735}
-  .btn.copper:hover:not(:disabled){background:#f5c3a4}
+  .btn:hover:not(:disabled){background:var(--obsidian-soft)}
+  .btn.oxblood:hover:not(:disabled){background:var(--oxblood-deep)}
   .btn.ghost:hover:not(:disabled){background:var(--soft)}
-  .btn.ghost-dark:hover:not(:disabled){background:rgba(255,255,255,.13)}
-  .btn.danger:hover:not(:disabled){background:#fceeee;border-color:var(--danger)}
-  .req-item:hover{background:#faf7f5}
+  .btn.danger:hover:not(:disabled){background:#faecec;border-color:var(--danger)}
+  .req-item:hover{background:#f5f3ee}
   .menu-item:hover{background:rgba(255,255,255,.08);color:#fff}
-  .menu-item.danger:hover{background:rgba(255,155,140,.13);color:#ffb4a2}
+  .menu-item.danger:hover{background:rgba(229,184,192,.14);color:#ffd0d7}
 }
 
-/* Login screen */
+/* Split Architectural Login Screen */
 .auth-wrap{
-  min-height:100svh;display:grid;place-items:center;
-  padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));
-  background:radial-gradient(circle at 20% 0%,#393230 0%,var(--deep) 62%);
+  min-height:100svh;
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);
+  background:var(--bg);
 }
-.auth-card{width:min(420px,100%);background:#231f1e;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:36px 32px;color:#f7f2ef;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.auth-brand img{width:40px;height:40px;object-fit:contain;flex:none}
-.auth-brand div strong{display:block;font:400 19px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}
-.auth-brand div span{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
-.auth-card h1{font-size:27px;color:#fff;margin-bottom:8px}
-.auth-card .sub{font-size:14.5px;color:#cfc5c1;margin:0 0 22px}
-.field{display:block;margin-bottom:15px}
-.field span{display:block;font-size:13.5px;font-weight:500;color:#e7dfdc;margin-bottom:6px}
-.field input{width:100%;min-height:44px;padding:10px 13px;border-radius:4px;border:1px solid rgba(255,255,255,.16);background:#171413;color:#fff;font-size:16px}
-.field input:focus{outline:none;border-color:var(--copper)}
-.auth-err{min-height:20px;font-size:13.5px;color:#ffb4a2;margin:4px 0 14px}
-.auth-foot{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:#bdb2ae}
-.auth-foot a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
-.banner-warn{margin-bottom:18px;padding:12px 14px;border-radius:4px;background:rgba(240,181,146,.12);border:1px solid rgba(240,181,146,.35);color:#f6d5c1;font-size:13.5px;line-height:1.5}
-.banner-warn code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:3px;font-size:12.5px}
+.auth-brand-panel{
+  background:var(--obsidian);
+  color:#f7f6f3;
+  padding:clamp(36px,5vw,64px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+.auth-brand-panel::before{
+  content:"";
+  position:absolute;
+  top:0;right:0;bottom:0;
+  width:10px;
+  background:var(--oxblood);
+}
+.auth-top{
+  display:flex;align-items:center;gap:14px;
+}
+.auth-mark{
+  width:46px;height:46px;background:var(--oxblood);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.auth-mark img{display:block;width:30px;height:30px;margin:0;object-fit:contain;flex:none}
+.auth-top > div strong{font-family:var(--serif);font-size:24px;font-weight:400;color:#fff;display:block;line-height:1}
+.auth-top > div span{font-size:12.5px;color:var(--rose-on-dark);display:block;margin-top:4px}
+.auth-hero-copy{
+  max-width:440px;
+  margin-block:48px;
+}
+.auth-big-seal{
+  width:104px;height:104px;background:var(--oxblood);
+  display:flex;align-items:center;justify-content:center;margin-bottom:28px;
+}
+.auth-big-seal img{display:block;width:68px;height:68px;margin:0;object-fit:contain;flex:none}
+.auth-hero-copy h2{
+  font-size:clamp(34px,4vw,52px);
+  line-height:1.02;
+  color:#f7f6f3;
+}
+.auth-hero-copy p{
+  margin-top:16px;
+  font-size:15.5px;
+  line-height:1.6;
+  color:#c8c9d0;
+}
+.auth-brand-foot{
+  font-size:13.5px;
+  color:#a8aab4;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+}
+
+.auth-form-panel{
+  display:grid;
+  place-items:center;
+  padding:max(32px,env(safe-area-inset-top)) clamp(24px,5vw,56px) max(32px,env(safe-area-inset-bottom));
+  background:var(--bg);
+}
+.auth-card{
+  width:min(420px,100%);
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:clamp(28px,4vw,42px);
+}
+.auth-card h1{font-size:32px;color:var(--ink);margin-bottom:8px}
+.auth-card .sub{font-size:14.5px;color:var(--dim);margin:0 0 24px}
+.field{display:block;margin-bottom:16px}
+.field span{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.field input{
+  width:100%;min-height:46px;padding:10px 13px;border-radius:0;
+  border:1px solid #c6c3bc;background:var(--bg);color:var(--ink);font-size:16px;
+  transition:border-color 160ms ease,background-color 160ms ease;
+}
+.field input:focus{outline:2px solid var(--oxblood);outline-offset:0;border-color:var(--oxblood);background:#fff}
+.auth-err{min-height:20px;font-size:13.5px;color:var(--danger);font-weight:500;margin:4px 0 14px}
+.auth-foot{
+  margin-top:22px;padding-top:16px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-size:13.5px;color:var(--dim);
+}
+.auth-foot a{text-decoration:underline;text-underline-offset:3px;color:var(--oxblood);font-weight:600}
+.banner-warn{
+  margin-bottom:18px;padding:12px 14px;border-left:4px solid var(--oxblood);
+  background:var(--oxblood-soft);color:var(--ink);font-size:13.5px;line-height:1.5;
+}
+.banner-warn code{background:rgba(15,17,22,.08);padding:1px 5px;font-size:12.5px}
+
+@media(max-width:860px){
+  .auth-wrap{grid-template-columns:minmax(0,1fr)}
+  .auth-brand-panel{padding:28px 24px}
+  .auth-brand-panel::before{top:auto;left:0;right:0;bottom:0;width:auto;height:6px}
+  .auth-hero-copy{margin-block:24px 8px}
+  .auth-big-seal{display:none}
+  .auth-brand-foot{display:none}
+  .auth-form-panel{padding:24px 16px 36px}
+}
 
 /* Top bar & Account Dropdown */
 .topbar{
   position:sticky;top:0;z-index:40;
-  background:var(--deep);color:#f7f2ef;
-  border-bottom:1px solid rgba(255,255,255,.09);
+  background:var(--obsidian);color:#f7f6f3;
   padding-top:env(safe-area-inset-top,0px);
 }
 .topbar-in{
-  max-width:1380px;margin-inline:auto;
-  height:60px;padding-inline:24px;
+  max-width:1440px;margin-inline:auto;
+  height:64px;padding-inline:24px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.top-brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-.top-brand img{width:32px;height:32px;object-fit:contain;flex:none}
-.top-brand strong{font:400 17px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top-brand span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);padding:2px 7px;border:1px solid rgba(240,181,146,.35);border-radius:3px;flex:none}
+.top-brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.top-mark{
+  width:36px;height:36px;background:var(--oxblood);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.top-mark img{display:block;width:24px;height:24px;margin:0;object-fit:contain;flex:none}
+.top-brand strong{font-family:var(--serif);font-size:21px;font-weight:400;line-height:1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-brand .portal-pill{
+  font-size:12px;font-weight:600;color:var(--rose-on-dark);
+  padding:2px 8px;background:rgba(107,29,43,.45);flex:none;
+}
 
 .top-right{display:flex;align-items:center;gap:8px;flex:none}
 .icon-btn{
   display:inline-flex;align-items:center;justify-content:center;
-  width:38px;height:38px;border-radius:4px;
-  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
-  color:#efe8e4;cursor:pointer;
+  width:38px;height:38px;border-radius:0;
+  border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);
+  color:#f7f6f3;cursor:pointer;
   transition:background 160ms ease,transform 140ms var(--ease-out);
 }
 .icon-btn:active{transform:scale(0.96)}
@@ -131,29 +234,29 @@ button,input,select,textarea{font:inherit;color:inherit}
 .menu-wrap{position:relative}
 .menu-trigger{
   display:inline-flex;align-items:center;gap:9px;
-  height:38px;padding:4px 11px 4px 6px;border-radius:4px;
+  height:38px;padding:4px 12px 4px 6px;border-radius:0;
   border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
-  color:#f7f2ef;font-size:13.5px;font-weight:500;cursor:pointer;
+  color:#f7f6f3;font-size:13.5px;font-weight:500;cursor:pointer;
   transition:background 160ms ease,border-color 160ms ease,transform 140ms var(--ease-out);
 }
 .menu-trigger:active{transform:scale(0.98)}
-.menu-trigger[aria-expanded="true"]{background:rgba(255,255,255,.13);border-color:rgba(240,181,146,.45)}
+.menu-trigger[aria-expanded="true"]{background:rgba(255,255,255,.13);border-color:var(--rose-on-dark)}
 .avatar-pill{
-  width:26px;height:26px;border-radius:3px;
-  background:rgba(240,181,146,.18);border:1px solid rgba(240,181,146,.38);
-  color:var(--copper);font:600 12px/1 "Instrument Sans",sans-serif;
+  width:26px;height:26px;
+  background:var(--oxblood);color:#f7f6f3;
+  font:600 12px/1 var(--sans);
   display:grid;place-items:center;text-transform:uppercase;flex:none;
 }
 .trigger-label{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chev{transition:transform 180ms var(--ease-out);opacity:.8;flex:none}
+.chev{transition:transform 180ms var(--ease-out);opacity:.85;flex:none}
 .menu-trigger[aria-expanded="true"] .chev{transform:rotate(180deg)}
 
 .dropdown-menu{
   position:absolute;top:calc(100% + 8px);right:0;z-index:60;
-  width:min(272px,calc(100vw - 24px));
-  background:#231f1e;color:#f7f2ef;
-  border:1px solid rgba(255,255,255,.14);border-radius:6px;
-  box-shadow:0 20px 48px rgba(0,0,0,.42);
+  width:min(276px,calc(100vw - 24px));
+  background:var(--obsidian);color:#f7f6f3;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 20px 48px rgba(0,0,0,.38);
   padding:6px;
   transform-origin:top right;
   opacity:0;transform:scale(0.96) translateY(-4px);
@@ -165,137 +268,155 @@ button,input,select,textarea{font:inherit;color:inherit}
   pointer-events:auto;visibility:visible;
   transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out),visibility 0s;
 }
-.menu-head{padding:10px 11px 9px;border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:5px}
-.menu-head-k{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a89c97}
+.menu-head{padding:10px 11px 10px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:5px}
+.menu-head-k{font-size:12px;color:#b2b4be}
 .menu-head-v{font-size:13.5px;font-weight:600;color:#fff;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .db-pill{
-  display:inline-flex;align-items:center;gap:6px;margin-top:7px;
-  font-size:11.5px;color:#cfc5c1;background:rgba(255,255,255,.05);
-  padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.08);
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  font-size:12px;color:#d8d9e0;background:rgba(255,255,255,.06);
+  padding:2px 8px;
 }
-.db-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;flex:none}
-.db-dot.warn{background:#fbbf24}
-.menu-sep{height:1px;background:rgba(255,255,255,.09);margin:5px 4px}
+.db-dot{width:7px;height:7px;border-radius:50%;background:#3fb97a;flex:none}
+.db-dot.warn{background:#e5b34c}
+.menu-sep{height:1px;background:rgba(255,255,255,.1);margin:5px 4px}
 .menu-item{
   width:100%;display:flex;align-items:center;gap:10px;
-  padding:9px 11px;border:0;border-radius:4px;
-  background:transparent;color:#ebe4e0;font-size:13.5px;font-weight:500;
+  padding:9px 11px;border:0;border-radius:0;
+  background:transparent;color:#eceae4;font-size:13.5px;font-weight:500;
   text-align:left;text-decoration:none;cursor:pointer;
   transition:background 130ms ease,color 130ms ease;
 }
-.menu-item svg{opacity:.82;flex:none}
-.menu-item.danger{color:#f5b2a4}
+.menu-item svg{opacity:.85;flex:none}
+.menu-item.danger{color:var(--rose-on-dark)}
 
 /* Dashboard container */
-.dash{max-width:1380px;margin-inline:auto;padding:22px 24px max(48px,env(safe-area-inset-bottom))}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:16px 18px}
-.stat .k{font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
-.stat .v{font:400 30px/1.15 Marcellus,Georgia,serif;color:var(--ink);margin-top:6px}
+.dash{max-width:1440px;margin-inline:auto;padding:24px 24px max(48px,env(safe-area-inset-bottom))}
+.page-title-row{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;
+  margin-bottom:18px;
+}
+.page-title-row h1{font-size:30px;color:var(--ink)}
+.page-title-row p{margin:0;font-size:14px;color:var(--dim)}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);padding:16px 20px}
+.stat.accent{background:var(--oxblood);border-color:var(--oxblood);color:#f7f6f3}
+.stat .k{font-size:12.5px;font-weight:600;color:var(--dim)}
+.stat.accent .k{color:var(--rose-on-dark)}
+.stat .v{font-family:var(--serif);font-size:34px;line-height:1.1;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums}
+.stat.accent .v{color:#fff}
 .stat .s{font-size:12.5px;color:var(--dim);margin-top:4px}
+.stat.accent .s{color:#f2dde0}
 
 /* Filter toolbar */
 .toolbar{
-  background:var(--surface);border:1px solid var(--line);border-radius:5px;
+  background:var(--surface);border:1px solid var(--line);
   padding:12px 14px;margin-bottom:18px;
 }
-.toolbar-top{display:flex;gap:10px;align-items:center}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar-top{display:flex;gap:10px;align-items:center;flex:1 1 260px}
 .search-wrap{position:relative;flex:1 1 auto;min-width:0}
 .search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
 .search-wrap input[type=search]{
   width:100%;min-height:40px;padding:8px 12px 8px 36px;
-  border:1px solid var(--line);border-radius:4px;background:#fff;font-size:14.5px;
+  border:1px solid var(--line);border-radius:0;background:var(--bg);font-size:14.5px;
 }
-.search-wrap input[type=search]:focus,.filter-grid select:focus{outline:none;border-color:var(--charcoal)}
+.search-wrap input[type=search]:focus,.filter-grid select:focus{outline:2px solid var(--oxblood);outline-offset:0;border-color:var(--oxblood);background:#fff}
 .filter-toggle{display:none}
 .filter-badge{
   display:inline-grid;place-items:center;min-width:18px;height:18px;padding-inline:5px;
-  border-radius:99px;background:var(--charcoal);color:#fff;font-size:11px;font-weight:600;
+  background:var(--oxblood);color:#fff;font-size:11px;font-weight:600;
 }
-.filter-grid{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:0}
-.toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.toolbar-row .toolbar-top{flex:1 1 260px}
+.filter-grid{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .filter-grid select{
   min-height:40px;padding:8px 30px 8px 11px;
-  border:1px solid var(--line);border-radius:4px;background:#fff;font-size:14px;cursor:pointer;
+  border:1px solid var(--line);border-radius:0;background:#fff;font-size:14px;cursor:pointer;
 }
 .clear-btn{font-size:13px;padding-inline:11px}
 
-/* Split layout */
-.workspace{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:18px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden}
-.panel-head{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#faf8f7}
-.panel-head h2{font-size:18.5px}
-.count-pill{font-size:12.5px;color:var(--dim);white-space:nowrap}
+/* Split workspace */
+.workspace{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.panel-head{
+  padding:14px 20px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:var(--soft);
+}
+.panel-head h2{font-size:20px;color:var(--ink)}
+.count-pill{font-size:12.5px;color:var(--dim);font-weight:500;white-space:nowrap}
 .mobile-back-bar{display:none}
 
-.req-list{max-height:calc(100vh - 290px);min-height:360px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.req-item{width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:15px 18px;cursor:pointer;display:block;transition:background 140ms ease}
-.req-item.active{background:#f5ede7;box-shadow:inset 3px 0 0 var(--charcoal)}
+.req-list{max-height:calc(100vh - 300px);min-height:360px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.req-item{
+  width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);
+  padding:16px 20px;cursor:pointer;display:block;transition:background 140ms ease;
+}
+.req-item.active{background:var(--oxblood-soft);box-shadow:inset 4px 0 0 var(--oxblood)}
 .req-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
 .req-name{font-weight:600;font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.req-ref{font-size:12px;color:var(--dim);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.req-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--dim);margin-bottom:7px}
-.req-preview{font-size:13.8px;color:#473f3c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.req-ref{font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.req-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--dim);margin-bottom:7px}
+.req-preview{font-size:13.8px;color:#2c2d33;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;flex:none}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
 .badge.new{background:var(--new-bg);color:var(--new-ink)}
 .badge.in_review{background:var(--rev-bg);color:var(--rev-ink)}
 .badge.scheduled{background:var(--sch-bg);color:var(--sch-ink)}
 .badge.closed{background:var(--cls-bg);color:var(--cls-ink)}
 
 /* Detail view */
-.detail-body{padding:22px 24px}
-.detail-empty{padding:60px 24px;text-align:center;color:var(--dim);font-size:14.5px}
+.detail-body{padding:24px}
+.detail-empty{padding:64px 24px;text-align:center;color:var(--dim);font-size:14.5px}
 .detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.detail-head h3{font-size:24px;color:var(--ink);word-break:break-word}
+.detail-head h3{font-size:28px;color:var(--ink);word-break:break-word}
 .detail-sub{font-size:13px;color:var(--dim);margin-top:4px}
-.quick-contact{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
-.quick-contact .btn{flex:1 1 140px;min-height:38px;font-size:13.5px}
+.quick-contact{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+.quick-contact .btn{flex:1 1 140px;min-height:40px;font-size:13.5px}
 
-.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.meta-box .mk{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.meta-box .mk{font-size:12px;font-weight:600;color:var(--dim)}
 .meta-box .mv{font-size:14.5px;color:var(--ink);margin-top:3px;word-break:break-word}
-.meta-box a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.meta-box a{color:var(--oxblood);text-decoration:underline;text-underline-offset:3px}
 
-.msg-box{padding:16px 0;border-bottom:1px solid var(--line)}
-.msg-box .mk{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
-.msg-text{white-space:pre-wrap;word-break:break-word;background:#faf8f7;border:1px solid var(--line);border-radius:4px;padding:14px 15px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.msg-box{padding:18px 0;border-bottom:1px solid var(--line)}
+.msg-box .mk{font-size:12px;font-weight:600;color:var(--dim);margin-bottom:8px}
+.msg-text{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);padding:14px 16px;font-size:14.5px;line-height:1.6;color:var(--ink)}
 
-.manage-box{padding-top:16px;display:grid;gap:14px}
-.manage-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.manage-box{padding-top:18px;display:grid;gap:14px}
 .manage-box label{display:block;font-size:13px;font-weight:600;color:var(--dim)}
-.manage-box select,.manage-box textarea{display:block;width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:14.5px;font-weight:400;color:var(--ink)}
+.manage-box select,.manage-box textarea{
+  display:block;width:100%;margin-top:6px;padding:10px 12px;
+  border:1px solid #c6c3bc;border-radius:0;background:#fff;
+  font-size:14.5px;font-weight:400;color:var(--ink);
+}
+.manage-box select:focus,.manage-box textarea:focus{outline:2px solid var(--oxblood);outline-offset:0;border-color:var(--oxblood)}
 .manage-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:4px}
 .save-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.save-st{font-size:13.5px;color:var(--sch-ink);min-height:20px;font-weight:500}
+.save-st{font-size:13.5px;color:var(--sch-ink);min-height:20px;font-weight:600}
 
 /* Modal */
-dialog{border:0;border-radius:6px;padding:0;width:min(420px,calc(100vw - 28px));box-shadow:0 28px 64px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
-.modal-in{padding:24px 22px 20px}
-.modal-in h3{font-size:22px;margin-bottom:6px}
-.modal-in p{font-size:13.8px;color:var(--dim);margin:0 0 16px}
-.modal-in label{display:block;font-size:13.5px;font-weight:500;margin-bottom:13px}
-.modal-in input{display:block;width:100%;margin-top:5px;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-size:16px}
-.modal-err{min-height:20px;font-size:13.5px;color:var(--danger);margin-bottom:10px}
+dialog{border:0;border-radius:0;padding:0;width:min(430px,calc(100vw - 28px));box-shadow:0 28px 64px rgba(0,0,0,.35);background:#fff}
+dialog::backdrop{background:rgba(15,17,22,.7)}
+.modal-in{padding:28px 26px 24px}
+.modal-in h3{font-size:26px;margin-bottom:6px;color:var(--ink)}
+.modal-in p{font-size:14px;color:var(--dim);margin:0 0 18px}
+.modal-in label{display:block;font-size:13.5px;font-weight:600;margin-bottom:14px;color:var(--ink)}
+.modal-in input{display:block;width:100%;margin-top:6px;min-height:44px;padding:9px 12px;border:1px solid #c6c3bc;border-radius:0;font-size:16px;background:var(--bg)}
+.modal-err{min-height:20px;font-size:13.5px;color:var(--danger);margin-bottom:10px;font-weight:500}
 .modal-foot{display:flex;justify-content:flex-end;gap:10px}
 
-/* Tablet & Mobile Responsive Workspace */
 @media(max-width:1020px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .workspace{grid-template-columns:minmax(0,1fr)}
   .req-list{max-height:none;min-height:240px}
-
-  /* Master-Detail View Switching on Mobile/Tablet */
   .workspace:not(.mobile-detail-open) #detail-panel{display:none}
   .workspace.mobile-detail-open #list-panel{display:none}
+  .dash.mobile-detail-active .page-title-row,
   .dash.mobile-detail-active .stats,
   .dash.mobile-detail-active .toolbar{display:none}
-
   .mobile-back-bar{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:11px 16px;background:#faf8f7;border-bottom:1px solid var(--line);
+    padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line);
   }
   .back-btn{
     display:inline-flex;align-items:center;gap:6px;
@@ -304,58 +425,36 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
   }
   #detail-panel .panel-head{display:none}
 }
-
 @media(max-width:820px){
   .toolbar-row{display:block}
   .filter-toggle{display:inline-flex;padding-inline:12px;min-height:40px}
   .filter-grid{
-    display:none;
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    display:none;grid-template-columns:repeat(2,minmax(0,1fr));
     gap:8px;padding-top:10px;margin-top:10px;border-top:1px solid var(--line);
   }
   .filter-grid.open{display:grid}
   .filter-grid select{width:100%}
   .filter-grid .refresh-desktop{display:none}
 }
-
 @media(max-width:600px){
-  .topbar-in{height:56px;padding-inline:14px}
-  .top-brand strong{font-size:15.5px}
+  .auth-card h1{font-size:26px}
+  .topbar-in{height:58px;padding-inline:14px}
+  .top-brand strong{font-size:18px}
   .trigger-label{display:none}
   .menu-trigger{padding:4px 8px 4px 5px;gap:6px}
-
-  .dash{padding:14px 14px max(36px,env(safe-area-inset-bottom))}
+  .dash{padding:16px 14px max(36px,env(safe-area-inset-bottom))}
   .stat{padding:13px 14px}
-  .stat .k{font-size:10.5px;letter-spacing:.08em}
-  .stat .v{font-size:24px;margin-top:4px}
-  .stat .s{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-  .toolbar{padding:10px 11px;margin-bottom:14px}
+  .stat .v{font-size:26px}
   .filter-grid{grid-template-columns:minmax(0,1fr)}
-
-  /* Prevent iOS Safari zoom on form focus */
-  .search-wrap input[type=search],
-  .filter-grid select,
-  .manage-box select,
-  .manage-box textarea{font-size:16px}
-
-  .panel-head{padding:12px 15px}
-  .req-item{padding:14px 15px}
-  .detail-body{padding:16px 15px 20px}
-  .detail-head h3{font-size:21px}
-  .meta-grid{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 0}
-  .manage-row{grid-template-columns:minmax(0,1fr)}
+  .search-wrap input[type=search],.filter-grid select,.manage-box select,.manage-box textarea{font-size:16px}
+  .detail-body{padding:18px 16px 22px}
+  .meta-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   .manage-actions{flex-direction:column;align-items:stretch}
   .save-group{width:100%;flex-direction:column;align-items:stretch;gap:8px}
   .save-group .btn,.manage-actions .btn.danger{width:100%;min-height:44px}
-  .save-st{text-align:center;min-height:18px}
-
-  .auth-card{padding:26px 20px}
-  .auth-card h1{font-size:24px}
   .modal-foot{flex-direction:column-reverse}
   .modal-foot .btn{width:100%;min-height:42px}
 }
-
 @media(prefers-reduced-motion:reduce){
   .btn,.icon-btn,.menu-trigger,.chev,.dropdown-menu,.req-item{transition:none!important}
 }
@@ -363,38 +462,52 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
 </head>
 <body>
 
-<!-- LOGIN VIEW -->
+<!-- SPLIT ARCHITECTURAL LOGIN VIEW -->
 <main id="auth-view" class="auth-wrap">
-  <div class="auth-card">
-    <div class="auth-brand">
-      <img src="logo/icon.svg" alt="JWC Chambers" width="40" height="40">
+  <section class="auth-brand-panel">
+    <div class="auth-top">
+      <span class="auth-mark"><img src="logo/emblem.svg" alt="" width="30" height="30"></span>
       <div>
-        <strong>JWC Chambers</strong>
-        <span>Admin Portal</span>
+        <strong>CJ Chambers</strong>
+        <span>Attorney &amp; Intake Portal</span>
       </div>
     </div>
-    <h1>Sign in</h1>
-    <p class="sub">Access client consultation requests for our Phoenix and Berlin branches.</p>
-    <div id="offline-banner" class="banner-warn" hidden>
-      <strong>Server not detected.</strong> Start the backend with <code>node server.js</code> and open <code>http://localhost:3000/admin</code> to manage live consultation requests.
+    <div class="auth-hero-copy">
+      <div class="auth-big-seal"><img src="logo/emblem.svg" alt="CJ Chambers law bar symbol" width="68" height="68"></div>
+      <h2>Client consultation ledger.</h2>
+      <p>Review incoming inquiries for the Trenton office, record conflict-check notes, update scheduling statuses, and export records securely.</p>
     </div>
-    <form id="login-form" novalidate>
-      <label class="field">
-        <span>Admin email</span>
-        <input id="le" type="email" autocomplete="username" placeholder="admin@jwcchambers.com" required>
-      </label>
-      <label class="field">
-        <span>Password</span>
-        <input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-      </label>
-      <div id="login-err" class="auth-err" role="alert"></div>
-      <button id="login-btn" class="btn copper" style="width:100%;min-height:44px">Sign in to Admin Portal</button>
-    </form>
-    <div class="auth-foot">
-      <a href="/">← Back to website</a>
-      <span>JWC Chambers</span>
+    <div class="auth-brand-foot">
+      <span>250 Morris Avenue, Trenton, NJ 08611</span>
+      <span>Mercer County</span>
     </div>
-  </div>
+  </section>
+
+  <section class="auth-form-panel">
+    <div class="auth-card">
+      <h1>Sign in</h1>
+      <p class="sub">Authorized access for CJ Chambers staff only.</p>
+      <div id="offline-banner" class="banner-warn" hidden>
+        <strong>Server not detected.</strong> Start the backend with <code>node server.js</code> and open <code>http://localhost:3000/admin</code> to manage live consultation requests.
+      </div>
+      <form id="login-form" novalidate>
+        <label class="field">
+          <span>Admin email</span>
+          <input id="le" type="email" autocomplete="username" placeholder="admin@cjchambers.com" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        </label>
+        <div id="login-err" class="auth-err" role="alert"></div>
+        <button id="login-btn" class="btn oxblood" style="width:100%;min-height:46px">Sign in to portal</button>
+      </form>
+      <div class="auth-foot">
+        <a href="/">&larr; Back to website</a>
+        <span>Trenton, New Jersey</span>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- DASHBOARD VIEW -->
@@ -402,9 +515,9 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
   <header class="topbar">
     <div class="topbar-in">
       <a class="top-brand" href="#top" id="brand-home">
-        <img src="logo/icon.svg" alt="" width="32" height="32" aria-hidden="true">
-        <strong>JWC Chambers</strong>
-        <span>Admin</span>
+        <span class="top-mark"><img src="logo/emblem.svg" alt="" width="24" height="24" aria-hidden="true"></span>
+        <strong>CJ Chambers</strong>
+        <span class="portal-pill">Portal</span>
       </a>
 
       <div class="top-right">
@@ -422,7 +535,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
           <div class="dropdown-menu" id="account-menu" role="menu" aria-labelledby="menu-btn">
             <div class="menu-head">
               <div class="menu-head-k">Signed in as</div>
-              <div class="menu-head-v" id="menu-email">admin@jwcchambers.com</div>
+              <div class="menu-head-v" id="menu-email">admin@cjchambers.com</div>
               <div class="db-pill">
                 <span class="db-dot" id="db-dot"></span>
                 <span id="db-label">Database connected</span>
@@ -457,8 +570,16 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
   </header>
 
   <main class="dash" id="dash-main">
-    <div id="storage-warn" class="banner-warn" style="background:#fdf3ec;border-color:#e5bfa8;color:#7a3b16;margin-bottom:16px" hidden>
+    <div id="storage-warn" class="banner-warn" hidden>
       <strong>Temporary Vercel storage active:</strong> Add your PostgreSQL <code>DATABASE_URL</code> (Supabase) in Vercel Project Settings &rarr; Environment Variables so consultation requests and admin settings persist permanently.
+    </div>
+
+    <div class="page-title-row">
+      <div>
+        <h1>Consultation Requests</h1>
+        <p>Trenton &amp; Mercer County intake ledger</p>
+      </div>
+      <a class="btn ghost" href="/api/admin/consultations.csv">Export CSV</a>
     </div>
 
     <section class="stats" aria-label="Consultation summary">
@@ -467,20 +588,20 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
         <div class="v" id="st-total">0</div>
         <div class="s">All submitted inquiries</div>
       </div>
-      <div class="stat">
+      <div class="stat accent">
         <div class="k">New / Unreviewed</div>
         <div class="v" id="st-new">0</div>
         <div class="s">Awaiting initial review</div>
       </div>
       <div class="stat">
-        <div class="k">Active Matters</div>
+        <div class="k">Active</div>
         <div class="v" id="st-active">0</div>
         <div class="s">In review &amp; scheduled</div>
       </div>
       <div class="stat">
-        <div class="k">US / EU Branches</div>
-        <div class="v" id="st-branches">0 / 0</div>
-        <div class="s" id="st-branches-sub">Phoenix · Berlin</div>
+        <div class="k">Scheduled</div>
+        <div class="v" id="st-branches">0</div>
+        <div class="s" id="st-branches-sub">Consultations booked</div>
       </div>
     </section>
 
@@ -506,11 +627,8 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
             <option value="scheduled">Scheduled</option>
             <option value="closed">Closed</option>
           </select>
-          <select id="f-office" aria-label="Filter by office">
+          <select id="f-office" aria-label="Filter by office" hidden>
             <option value="">All offices</option>
-            <option value="Phoenix">Phoenix, Arizona (USA)</option>
-            <option value="Berlin">Berlin (Germany)</option>
-            <option value="Cross-border">Either / Cross-border</option>
           </select>
           <select id="f-area" aria-label="Filter by practice area">
             <option value="">All practice areas</option>
@@ -530,7 +648,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     <section class="workspace" id="workspace">
       <div class="panel" id="list-panel">
         <div class="panel-head">
-          <h2>Consultation Requests</h2>
+          <h2>Intake Queue</h2>
           <span class="count-pill" id="list-count">0 shown</span>
         </div>
         <div class="req-list" id="req-list"></div>
@@ -542,14 +660,14 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
             <span>All Requests</span>
           </button>
-          <span class="req-ref" id="mobile-detail-ref">—</span>
+          <span class="req-ref" id="mobile-detail-ref">&mdash;</span>
         </div>
         <div class="panel-head">
-          <h2>Request Details</h2>
-          <span class="count-pill req-ref" id="detail-ref">—</span>
+          <h2>Matter Details</h2>
+          <span class="count-pill req-ref" id="detail-ref">&mdash;</span>
         </div>
         <div id="detail-body">
-          <div class="detail-empty">Select a consultation request on the left to review full details, update its status, or add attorney notes.</div>
+          <div class="detail-empty">Select a consultation request on the left to review details, update its status, or record attorney notes.</div>
         </div>
       </div>
     </section>
@@ -560,13 +678,13 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
 <dialog id="pw-dialog">
   <form class="modal-in" id="pw-form">
     <h3>Change admin password</h3>
-    <p>Update the password used to sign in to the JWC Chambers Admin Portal.</p>
+    <p>Update the password used to sign in to the CJ Chambers portal.</p>
     <label>Current password<input id="pw-cur" type="password" autocomplete="current-password" required></label>
     <label>New password (min. 8 characters)<input id="pw-new" type="password" autocomplete="new-password" minlength="8" required></label>
     <div id="pw-err" class="modal-err" role="alert"></div>
     <div class="modal-foot">
       <button class="btn ghost" type="button" id="pw-cancel">Cancel</button>
-      <button class="btn" type="submit">Update password</button>
+      <button class="btn oxblood" type="submit">Update password</button>
     </div>
   </form>
 </dialog>
@@ -585,11 +703,9 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
   if(location.protocol==='file:'){$('offline-banner').hidden=false}
 
   const isCompactViewport=()=>window.matchMedia('(max-width:1020px)').matches;
-
   const fmtDate=iso=>{
-    try{
-      return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(new Date(iso));
-    }catch{return iso||''}
+    try{return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(new Date(iso))}
+    catch{return iso||''}
   };
 
   async function api(url, opts={}){
@@ -607,7 +723,6 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     return data;
   }
 
-  // Dropdown menu state & keyboard accessibility
   const menuBtn=$('menu-btn');
   const accountMenu=$('account-menu');
   function setMenuOpen(open){
@@ -618,12 +733,8 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     e.stopPropagation();
     setMenuOpen(menuBtn.getAttribute('aria-expanded')!=='true');
   };
-  accountMenu.onclick=e=>{
-    if(e.target.closest('.menu-item'))setMenuOpen(false);
-  };
-  document.addEventListener('click',e=>{
-    if(!e.target.closest('#menu-wrap'))setMenuOpen(false);
-  });
+  accountMenu.onclick=e=>{if(e.target.closest('.menu-item'))setMenuOpen(false)};
+  document.addEventListener('click',e=>{if(!e.target.closest('#menu-wrap'))setMenuOpen(false)});
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&menuBtn.getAttribute('aria-expanded')==='true'){
       setMenuOpen(false);
@@ -631,18 +742,15 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     }
   });
 
-  // Mobile master-detail view state
   function setMobileDetail(open){
     mobileDetailOpen=Boolean(open);
     $('workspace').classList.toggle('mobile-detail-open',mobileDetailOpen);
     $('dash-main').classList.toggle('mobile-detail-active',mobileDetailOpen);
   }
-
   $('mobile-back').onclick=()=>{
     setMobileDetail(false);
     window.scrollTo({top:savedListScrollY,behavior:'instant'});
   };
-
   $('brand-home').onclick=e=>{
     if(isCompactViewport()&&mobileDetailOpen){
       e.preventDefault();
@@ -658,11 +766,10 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     $('auth-view').hidden=false;
     $('le').focus();
   }
-
   function showApp(email, storage){
     $('auth-view').hidden=true;
     $('app-view').hidden=false;
-    const cleanEmail=email||'admin@jwcchambers.com';
+    const cleanEmail=email||'admin@cjchambers.com';
     $('admin-email').textContent=cleanEmail;
     $('menu-email').textContent=cleanEmail;
     $('admin-avatar').textContent=(cleanEmail[0]||'A').toUpperCase();
@@ -672,15 +779,10 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
   }
 
   function renderStats(){
-    const total=items.length;
-    const nNew=items.filter(c=>c.status==='new').length;
-    const nAct=items.filter(c=>c.status==='in_review'||c.status==='scheduled').length;
-    const nUS=items.filter(c=>(c.office||'').toLowerCase().includes('phoenix')).length;
-    const nDE=items.filter(c=>(c.office||'').toLowerCase().includes('berlin')).length;
-    $('st-total').textContent=total;
-    $('st-new').textContent=nNew;
-    $('st-active').textContent=nAct;
-    $('st-branches').textContent=`${nUS} / ${nDE}`;
+    $('st-total').textContent=items.length;
+    $('st-new').textContent=items.filter(c=>c.status==='new').length;
+    $('st-active').textContent=items.filter(c=>c.status==='in_review'||c.status==='scheduled').length;
+    $('st-branches').textContent=items.filter(c=>c.status==='scheduled').length;
   }
 
   function syncFilterBadge(){
@@ -690,7 +792,6 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     $('filter-count').textContent=active;
     $('clear-filters').hidden=!hasAny;
   }
-
   function filteredItems(){
     const q=$('q').value.trim().toLowerCase();
     const st=$('f-status').value;
@@ -735,16 +836,16 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
   function renderDetail(){
     const c=items.find(x=>x.id===selectedId);
     if(!c){
-      $('detail-ref').textContent='—';
-      $('mobile-detail-ref').textContent='—';
-      $('detail-body').innerHTML='<div class="detail-empty">Select a consultation request on the left to review full details, update its status, or add attorney notes.</div>';
+      $('detail-ref').textContent='\u2014';
+      $('mobile-detail-ref').textContent='\u2014';
+      $('detail-body').innerHTML='<div class="detail-empty">Select a consultation request on the left to review details, update its status, or record attorney notes.</div>';
       if(mobileDetailOpen)setMobileDetail(false);
       return;
     }
     $('detail-ref').textContent=c.id;
     $('mobile-detail-ref').textContent=c.id;
-    const mailSubject=encodeURIComponent(`Re: Consultation Request (${c.id}) — JWC Chambers`);
-    const mailBody=encodeURIComponent(`Dear ${c.name},\n\nThank you for contacting JWC Chambers regarding your ${c.area} inquiry (${c.id}).\n\n`);
+    const mailSubject=encodeURIComponent(`Re: Consultation request (${c.id}) | CJ Chambers`);
+    const mailBody=encodeURIComponent(`Dear ${c.name},\n\nThank you for contacting CJ Chambers about your ${c.area} inquiry (${c.id}).\n\n\n\nKind regards,\nJuan Carlos\nCJ Chambers\n250 Morris Avenue, Trenton, NJ 08611\nattorney@cjchambers.com\n\n`);
     const cleanTel=c.phone?c.phone.replace(/[^\d+]/g,''):'';
     $('detail-body').innerHTML=`
       <div class="detail-body">
@@ -757,7 +858,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
         </div>
 
         <div class="quick-contact">
-          <a class="btn copper" href="mailto:${esc(c.email)}?subject=${mailSubject}&body=${mailBody}">Reply via Email</a>
+          <a class="btn oxblood" href="mailto:${esc(c.email)}?subject=${mailSubject}&body=${mailBody}">Reply via Email</a>
           ${cleanTel?`<a class="btn ghost" href="tel:${esc(cleanTel)}">Call Client</a>`:''}
         </div>
 
@@ -771,7 +872,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
             <div class="mv">${cleanTel?`<a href="tel:${esc(cleanTel)}">${esc(c.phone)}</a>`:'Not provided'}</div>
           </div>
           <div class="meta-box">
-            <div class="mk">Preferred Office</div>
+            <div class="mk">Office</div>
             <div class="mv">${esc(c.office||'Not specified')}</div>
           </div>
           <div class="meta-box">
@@ -779,7 +880,7 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
             <div class="mv">${esc(c.area||'Not specified')}</div>
           </div>
           <div class="meta-box">
-            <div class="mk">Client Location</div>
+            <div class="mk">Client lives in</div>
             <div class="mv">${esc(c.location||'Not provided')}</div>
           </div>
           <div class="meta-box">
@@ -868,21 +969,15 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
       window.scrollTo({top:0,behavior:'instant'});
     }
   };
-
   $('filter-toggle').onclick=()=>{
     const open=!$('filter-grid').classList.contains('open');
     $('filter-grid').classList.toggle('open',open);
     $('filter-toggle').setAttribute('aria-expanded',String(open));
   };
-
   $('clear-filters').onclick=()=>{
-    $('q').value='';
-    $('f-status').value='';
-    $('f-office').value='';
-    $('f-area').value='';
+    $('q').value='';$('f-status').value='';$('f-office').value='';$('f-area').value='';
     renderList();
   };
-
   for(const id of ['q','f-status','f-office','f-area']){
     $(id).addEventListener('input',renderList);
     $(id).addEventListener('change',renderList);
@@ -918,18 +1013,10 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     showAuth();
   };
 
-  // Change password modal
   const dlg=$('pw-dialog');
-  $('pw-open').onclick=()=>{
-    setMenuOpen(false);
-    $('pw-err').textContent='';
-    $('pw-form').reset();
-    dlg.showModal();
-  };
+  $('pw-open').onclick=()=>{setMenuOpen(false);$('pw-err').textContent='';$('pw-form').reset();dlg.showModal()};
   $('pw-cancel').onclick=()=>dlg.close();
-  dlg.addEventListener('click',e=>{
-    if(e.target===dlg)dlg.close();
-  });
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
   $('pw-form').onsubmit=async e=>{
     e.preventDefault();
     $('pw-err').textContent='';
@@ -945,26 +1032,17 @@ dialog::backdrop{background:rgba(20,16,15,.65);backdrop-filter:blur(3px)}
     }
   };
 
-  // Keep desktop/mobile layout synced when resizing across breakpoint
   window.matchMedia('(max-width:1020px)').addEventListener('change',e=>{
     if(!e.matches){
       setMobileDetail(false);
-      if(!selectedId&&items.length){
-        selectedId=items[0].id;
-        renderList(); renderDetail();
-      }
+      if(!selectedId&&items.length){selectedId=items[0].id;renderList();renderDetail()}
     }
   });
 
-  // Boot: check if already signed in
   (async()=>{
     try{
       const me=await api('/api/admin/me');
-      if(me.authenticated){
-        showApp(me.email, me.storage);
-        await loadConsultations();
-        return;
-      }
+      if(me.authenticated){showApp(me.email, me.storage);await loadConsultations();return}
     }catch{}
     showAuth();
   })();

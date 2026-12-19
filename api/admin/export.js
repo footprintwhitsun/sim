@@ -15,7 +15,7 @@ module.exports = async function handler(req, res) {
     const csv = toCsv(list);
     res.writeHead(200, {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': 'attachment; filename="jwc-chambers-consultations.csv"',
+      'Content-Disposition': 'attachment; filename="cj-chambers-consultations.csv"',
       'Cache-Control': 'no-store'
     });
     res.end(csv);

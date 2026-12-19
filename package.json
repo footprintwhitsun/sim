@@ -1,8 +1,8 @@
 {
-  "name": "jwc-chambers-website",
+  "name": "cj-chambers-website",
   "version": "1.0.0",
   "private": true,
-  "description": "JWC Chambers law firm website and admin consultation portal",
+  "description": "CJ Chambers law firm website and admin consultation portal",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

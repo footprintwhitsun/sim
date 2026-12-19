@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="CJ Chambers law bar emblem">
+  <g fill="#0f1116">
+    <!-- Crown finial & fulcrum cap -->
+    <polygon points="256,82 276,108 256,134 236,108"/>
+    <rect x="242" y="138" width="28" height="10" rx="1"/>
+    <!-- Architectural balance beam (law bar) -->
+    <path d="M96 158 H416 L426 168 L416 178 H96 L86 168 Z"/>
+    <!-- Fulcrum collar ring -->
+    <circle cx="256" cy="168" r="22" fill="#6b1d2b"/>
+    <circle cx="256" cy="168" r="9" fill="#0f1116"/>
+    <!-- Central classical pillar -->
+    <rect x="234" y="196" width="44" height="10"/>
+    <path d="M244 206 H268 L272 356 H240 Z"/>
+    <rect x="226" y="356" width="60" height="12"/>
+    <!-- Stepped courtroom plinth base -->
+    <rect x="178" y="376" width="156" height="20"/>
+    <rect x="132" y="406" width="248" height="22"/>
+    <!-- Left pivot ring & scale pan -->
+    <circle cx="118" cy="168" r="13" fill="#6b1d2b"/>
+    <path d="M60 294 H176 A58 38 0 0 1 60 294 Z"/>
+    <rect x="54" y="290" width="128" height="8" rx="1"/>
+    <!-- Right pivot ring & scale pan -->
+    <circle cx="394" cy="168" r="13" fill="#6b1d2b"/>
+    <path d="M336 294 H452 A58 38 0 0 1 336 294 Z"/>
+    <rect x="330" y="290" width="128" height="8" rx="1"/>
+  </g>
+  <g fill="none" stroke="#0f1116" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="118" y1="176" x2="64" y2="292"/>
+    <line x1="118" y1="176" x2="172" y2="292"/>
+    <line x1="394" y1="176" x2="340" y2="292"/>
+    <line x1="394" y1="176" x2="448" y2="292"/>
+  </g>
+</svg>

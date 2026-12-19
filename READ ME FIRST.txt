@@ -1,4 +1,4 @@
-JWC CHAMBERS WEBSITE & ADMIN PORTAL (VERCEL + SUPABASE POSTGRES READY)
+CJ CHAMBERS WEBSITE & ADMIN PORTAL (Trenton, New Jersey) (VERCEL + SUPABASE POSTGRES READY)
 
 Clean URLs (no .html extensions):
 - Website:      /
@@ -14,7 +14,7 @@ Deploying to Vercel
 1. Import the GitHub repository (https://github.com/Guymangh/jwc) in Vercel.
 2. In Vercel Project Settings -> Environment Variables, add:
    - DATABASE_URL     (your Supabase PostgreSQL pooler connection string)
-   - ADMIN_EMAIL      (default: admin@jwcchambers.com)
+   - ADMIN_EMAIL      (default: admin@cjchambers.com)
    - ADMIN_PASSWORD   (initial password if admin_users is empty; can also be changed in /admin)
    - AUTH_SECRET      (any long random 32+ character string for signing admin sessions)
 3. Deploy! vercel.json automatically enables clean URLs and deploys all /api/* functions.
@@ -25,3 +25,19 @@ Running locally
    npm start
    (or: npm run db:init to verify database tables)
 3. Open http://localhost:3000 (website) and http://localhost:3000/admin (admin portal).
+
+Editing the site
+- Open settings.js to change the phone number, email, hours, office address, practice areas,
+  and Mr. Carlos's bio, bar admissions, education, and photo. Leave a value as "" to hide it.
+- Replace images/lawyer-1.jpg with Mr. Carlos's own portrait (portrait orientation works best).
+
+Logo & icons (logo folder)
+- icon.svg / icon.png .............. app tile (512 x 512)
+- emblem.svg / emblem-ink.svg ...... arch emblem alone, gold or dark, transparent background
+- favicon.svg / .png / .ico ........ browser tab icon (also copied to the site root)
+- apple-touch-icon.png ............. iPhone home screen (180 x 180)
+- android-chrome-192/512.png ....... Android home screen (used by site.webmanifest)
+- logo.svg / logo.png .............. full logo on dark background
+- logo-transparent.svg / .png ...... full logo, light text, transparent background
+- logo-ink.svg / .png .............. full logo, dark text, for light backgrounds and print
+- og-image.png ..................... preview image for links shared on social media

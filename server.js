@@ -23,7 +23,8 @@ const STATIC_FILES = [
   path.join(__dirname, 'favicon.ico'),
   path.join(__dirname, 'favicon.png'),
   path.join(__dirname, 'favicon.svg'),
-  path.join(__dirname, 'apple-touch-icon.png')
+  path.join(__dirname, 'apple-touch-icon.png'),
+  path.join(__dirname, 'site.webmanifest')
 ];
 try {
   for (const f of STATIC_FILES) fs.statSync(f);
@@ -43,7 +44,8 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
-  '.txt': 'text/plain; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8'
 };
 
 function serveStatic(res, pathname) {
@@ -129,7 +131,7 @@ const server = http.createServer(async (req, res) => {
 
 if (!process.env.VERCEL && require.main === module) {
   server.listen(PORT, HOST, () => {
-    console.log(`JWC Chambers running at http://${HOST}:${PORT}`);
+    console.log(`CJ Chambers running at http://${HOST}:${PORT}`);
     console.log(`Admin portal: http://${HOST}:${PORT}/admin`);
   });
 }
